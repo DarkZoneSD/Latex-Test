@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+
+% Encoding and fonts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Page layout
+\usepackage[a4paper,margin=1in]{geometry}
+
+% Math
+\usepackage{amsmath,amssymb,amsthm}
+
+% Graphics
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+% Hyperlinks
+\usepackage[hidelinks]{hyperref}
+
+% Code listings
+\usepackage{listings}
+
+% TikZ and PGFPlots
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    calc,
+    shapes.geometric
+}
+
+% Dummy text
+\usepackage{lipsum}
+
+% Algorithms
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Float control
+\usepackage{float}
+
+\title{LaTeX Compiler Capability Test}
+\author{Test Suite}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+This document exercises a variety of LaTeX features.
+
+Unicode test:
+
+\begin{itemize}
+    \item English
+    \item Français
+    \item Español
+    \item Ελληνικά
+    \item 日本語
+    \item العربية
+\end{itemize}
+
+\section{Mathematics}
+
+Inline equation:
+\[
+e^{i\pi}+1=0
+\]
+
+Display equation:
+\begin{equation}
+\int_{-\infty}^{\infty}
+e^{-x^2}\,dx
+=
+\sqrt{\pi}
+\label{eq:gaussian}
+\end{equation}
+
+Matrix:
+\[
+A=
+\begin{bmatrix}
+1 & 2 & 3\\
+4 & 5 & 6\\
+7 & 8 & 9
+\end{bmatrix}
+\]
+
+A theorem:
+
+\newtheorem{theorem}{Theorem}
+
+\begin{theorem}
+For any real numbers $a,b$,
+\[
+(a+b)^2=a^2+2ab+b^2.
+\]
+\end{theorem}
+
+Reference to Equation~\ref{eq:gaussian}.
+
+\section{Tables}
+
+\begin{table}[H]
+\centering
+\caption{Example Table}
+\begin{tabular}{lccc}
+\toprule
+Method & Accuracy & Precision & Recall \\
+\midrule
+Model A & 0.91 & 0.89 & 0.92 \\
+Model B & 0.94 & 0.93 & 0.95 \\
+Model C & 0.88 & 0.87 & 0.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Code Listing}
+
+\begin{lstlisting}[language=Python]
+def fibonacci(n):
+    a, b = 0, 1
+    values = []
+    for _ in range(n):
+        values.append(a)
+        a, b = b, a+b
+    return values
+
+print(fibonacci(10))
+\end{lstlisting}
+
+\section{TikZ Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=2cm,
+    every node/.style={draw,rounded corners}
+]
+
+\node (start) {Start};
+\node[right=of start] (process) {Process};
+\node[right=of process] (end) {End};
+
+\draw[-{Stealth[length=3mm]}] (start) -- (process);
+\draw[-{Stealth[length=3mm]}] (process) -- (end);
+
+\end{tikzpicture}
+\caption{Simple Flow Diagram}
+\end{figure}
+
+\section{TikZ Network Graph}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+
+\foreach \i/\angle in {
+A/90,
+B/18,
+C/-54,
+D/-126,
+E/162}
+{
+    \node[circle,draw,fill=blue!15]
+    (\i)
+    at (\angle:2) {\i};
+}
+
+\foreach \a/\b in {
+A/B,
+A/C,
+B/D,
+C/D,
+D/E,
+E/A}
+{
+    \draw (\a)--(\b);
+}
+
+\end{tikzpicture}
+\caption{Network Graph}
+\end{figure}
+
+\section{PGFPlots}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm,
+    height=7cm,
+    xlabel={$x$},
+    ylabel={$y$},
+    grid=major,
+    legend pos=north west
+]
+
+\addplot[
+    blue,
+    thick,
+    domain=-3:3,
+    samples=200
+]
+{x^2};
+
+\addlegendentry{$y=x^2$}
+
+\addplot[
+    red,
+    dashed,
+    domain=-3:3,
+    samples=200
+]
+{x^3};
+
+\addlegendentry{$y=x^3$}
+
+\end{axis}
+\end{tikzpicture}
+\caption{PGFPlots Example}
+\end{figure}
+
+\section{External Graphics}
+
+If a compiler supports external images, place a file named
+\texttt{example-image.png} in the same directory.
+
+\begin{figure}[H]
+\centering
+\fbox{
+\includegraphics[
+width=0.6\textwidth
+]{example-image.png}
+}
+\caption{External Image Test}
+\end{figure}
+
+\section{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Euclidean Algorithm}
+\begin{algorithmic}
+\Procedure{GCD}{$a,b$}
+    \While{$b \neq 0$}
+        \State $t \gets b$
+        \State $b \gets a \bmod b$
+        \State $a \gets t$
+    \EndWhile
+    \State \Return $a$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\section{Colors and Shapes}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+
+\fill[red!50] (0,0) rectangle (2,2);
+
+\fill[green!50]
+(3,1)
+circle (1);
+
+\fill[blue!50]
+(6,0)
+-- (8,0)
+-- (7,2)
+-- cycle;
+
+\draw[very thick]
+(-0.5,-0.5)
+rectangle
+(8.5,2.5);
+
+\end{tikzpicture}
+\caption{Color Rendering Test}
+\end{figure}
+
+\section{Hyperlinks}
+
+Visit:
+
+\begin{itemize}
+\item \url{https://www.ctan.org}
+\item \href{https://www.latex-project.org}{LaTeX Project}
+\end{itemize}
+
+\section{Lorem Ipsum Multi-page Test}
+
+\lipsum[1-10]
+
+\section{Advanced TikZ Stress Test}
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+\foreach \r in {1,...,10}
+{
+    \draw[gray!50]
+    (0,0)
+    circle (\r*0.5);
+}
+
+\foreach \a in {0,10,...,350}
+{
+    \draw[gray!50]
+    (0,0)
+    -- (\a:5);
+}
+
+\draw[red,thick]
+plot[smooth cycle,tension=0.7]
+coordinates {
+(0:3)
+(40:4)
+(80:2.5)
+(120:4)
+(180:2)
+(240:4)
+(300:3)
+};
+
+\end{tikzpicture}
+\caption{Stress Test Figure}
+\end{figure}
+
+\section{Conclusion}
+
+This file tests:
+
+\begin{enumerate}
+\item Mathematics
+\item Tables
+\item Hyperlinks
+\item Cross references
+\item TikZ
+\item PGFPlots
+\item Algorithms
+\item Listings
+\item External graphics
+\item UTF-8 text
+\item Multi-page rendering
+\end{enumerate}
+
+\end{document}
